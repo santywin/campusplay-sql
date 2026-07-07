@@ -1,0 +1,7 @@
+-- DDL: CREATE TABLE
+CREATE TABLE clubes (
+    id_club SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE,
+    tipo VARCHAR(50) NOT NULL,
+    fecha_creacion DATE DEFAULT CURRENT_DATE
+);
