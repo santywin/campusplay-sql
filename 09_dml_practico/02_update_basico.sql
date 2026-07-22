@@ -1,28 +1,79 @@
--- UPDATE: modificar registros existentes.
--- Regla de seguridad: primero comprobar el WHERE con SELECT.
+-- ============================================================================
+-- CAMPUSPLAY SQL - UPDATE BÁSICO
+-- Archivo: 02_update_basico.sql
+--
+-- OBJETIVO:
+-- Aprender a modificar registros existentes de forma controlada.
+--
+-- REGLA DE SEGURIDAD:
+-- Antes de ejecutar un UPDATE, pruebe la condición WHERE mediante un SELECT.
+-- Si el SELECT muestra más registros de los esperados, no ejecute el UPDATE.
+--
+-- ANTES DE EJECUTAR:
+-- Ejecute 00_preparar_laboratorio.sql y 01_insert_basico.sql.
+-- ============================================================================
 
--- 1. Revisar el registro antes de modificarlo.
+
+-- --------------------------------------------------------------------------
+-- EJEMPLO 1: REVISAR EL REGISTRO ANTES DE ACTUALIZAR
+-- --------------------------------------------------------------------------
+
+-- Este SELECT utiliza exactamente la condición que usaremos en el UPDATE.
 SELECT *
 FROM clubes
 WHERE nombre = 'Club SQL';
 
--- 2. Modificar un registro específico.
+
+-- --------------------------------------------------------------------------
+-- EJEMPLO 2: MODIFICAR UNA COLUMNA DE UN REGISTRO
+-- --------------------------------------------------------------------------
+
+-- SET indica el nuevo valor.
+-- WHERE limita el cambio únicamente al registro llamado Club SQL.
 UPDATE clubes
 SET tipo = 'Tecnológico'
 WHERE nombre = 'Club SQL'
 RETURNING *;
 
--- 3. Modificar más de una columna.
+
+-- --------------------------------------------------------------------------
+-- EJEMPLO 3: MODIFICAR VARIAS COLUMNAS
+-- --------------------------------------------------------------------------
+
+-- Las columnas que se modifican se separan mediante comas.
 UPDATE clubes
-SET activo = FALSE,
+SET
+    activo = FALSE,
     fecha_creacion = CURRENT_DATE
 WHERE nombre = 'Club de Ajedrez'
 RETURNING *;
 
--- 4. Actualizar varios registros que cumplan una condición.
+
+-- --------------------------------------------------------------------------
+-- EJEMPLO 4: ACTUALIZAR VARIOS REGISTROS
+-- --------------------------------------------------------------------------
+
+-- Esta condición puede coincidir con varios clubes.
+-- Todos los clubes de tipo Académico quedarán activos.
 UPDATE clubes
 SET activo = TRUE
 WHERE tipo = 'Académico'
 RETURNING *;
 
-SELECT * FROM clubes ORDER BY id_club;
+
+-- --------------------------------------------------------------------------
+-- VERIFICACIÓN FINAL
+-- --------------------------------------------------------------------------
+
+SELECT *
+FROM clubes
+ORDER BY id_club;
+
+
+-- ADVERTENCIA:
+-- Un UPDATE sin WHERE modifica todas las filas de la tabla.
+-- Ejemplo peligroso:
+--
+-- UPDATE clubes SET activo = FALSE;
+--
+-- No ejecute esa sentencia durante esta práctica.

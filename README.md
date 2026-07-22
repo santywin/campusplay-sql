@@ -1,3 +1,14 @@
+# CampusPlay SQL — versión comentada para clase
+
+Esta edición incorpora prácticas paso a paso de DML, transacciones, administración y seguridad en Supabase. Los archivos de las carpetas `09` a `13` contienen comentarios que explican cada sentencia, su propósito, el resultado esperado y las precauciones de uso.
+
+Consulte primero:
+
+- `GUIA_COMENTADA_PARA_CLASE.md`
+- `ORDEN_DE_EJECUCION.md`
+
+---
+
 # CampusPlay SQL - Laboratorio para Supabase / PostgreSQL
 
 Proyecto docente para estudiantes de primer ciclo. La base simula un pequeño campus universitario con carreras, estudiantes, docentes, materias, matrículas, calificaciones, pagos, eventos y biblioteca.

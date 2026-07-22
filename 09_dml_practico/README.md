@@ -1,9 +1,8 @@
-# 09 - DML práctico: INSERT, UPDATE y DELETE
+# 09 — DML práctico: INSERT, UPDATE y DELETE
 
-Estos archivos permiten practicar DML en Supabase sin alterar las tablas principales de CampusPlay.
-Se utiliza la tabla de laboratorio `clubes`.
+Esta carpeta utiliza una tabla independiente llamada `clubes` para que los estudiantes practiquen sin modificar las tablas principales de CampusPlay.
 
-## Orden recomendado
+## Orden de ejecución
 
 1. `00_preparar_laboratorio.sql`
 2. `01_insert_basico.sql`
@@ -11,9 +10,17 @@ Se utiliza la tabla de laboratorio `clubes`.
 4. `03_delete_seguro.sql`
 5. `04_crud_integrado.sql`
 6. `05_practica_estudiante.sql`
-7. `06_reiniciar_laboratorio.sql` cuando sea necesario
+7. `06_reiniciar_laboratorio.sql`, solamente cuando se quiera comenzar de nuevo.
 
-## Recomendación docente
+## Ideas clave para explicar
 
-Ejecute cada bloque por separado y pida a los estudiantes observar la tabla antes y después.
-En UPDATE y DELETE, insista en que primero deben ejecutar un SELECT con la misma condición del WHERE.
+- `INSERT` crea registros.
+- `SELECT` permite revisar información.
+- `UPDATE` modifica registros existentes.
+- `DELETE` elimina registros.
+- `WHERE` determina qué filas serán afectadas.
+- `RETURNING` muestra la fila insertada, modificada o eliminada.
+- Antes de un `UPDATE` o `DELETE`, se debe probar la condición mediante un `SELECT`.
+- `BEGIN`, `COMMIT` y `ROLLBACK` permiten controlar cambios.
+
+Todos los archivos contienen comentarios que explican qué hace cada bloque y qué resultado se espera.

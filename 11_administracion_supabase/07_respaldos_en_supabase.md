@@ -1,20 +1,26 @@
 # Respaldos en Supabase
 
-Los respaldos administrados no se crean con una sentencia como `BACKUP DATABASE` desde el SQL Editor.
-Se revisan desde el panel del proyecto.
+## Objetivo
 
-## Actividad
+Reconocer cómo se gestionan los respaldos en una plataforma administrada. En Supabase, el estudiante no ejecuta sentencias como `BACKUP DATABASE`, porque ese comando pertenece a SQL Server. La administración de respaldos se realiza desde la plataforma o mediante herramientas de PostgreSQL.
 
-1. Abra su proyecto de Supabase.
-2. Ingrese a la sección de configuración o respaldos de la base de datos.
-3. Identifique qué opciones están disponibles en su plan.
-4. Tome una captura sin mostrar claves ni contraseñas.
-5. Responda:
-   - ¿Qué es un respaldo?
-   - ¿Para qué sirve una restauración?
-   - ¿Qué haría si una tabla fuera eliminada accidentalmente?
-   - ¿Por qué conviene mantener una copia fuera del servidor principal?
+## Actividad de exploración
 
-## Exportación sencilla para práctica
+1. Abra el proyecto CampusPlay.
+2. Ingrese a la configuración del proyecto.
+3. Localice la sección relacionada con base de datos o respaldos.
+4. Observe qué opciones están disponibles en el plan utilizado.
+5. No active servicios de pago.
+6. Tome una captura sin mostrar contraseñas, claves o cadenas de conexión.
 
-También puede exportar una tabla como CSV desde el Table Editor. Un CSV no reemplaza un respaldo completo, pero sirve para practicar la recuperación de datos de una tabla.
+## Preguntas
+
+1. ¿Qué es un respaldo?
+2. ¿Por qué es necesario comprobar que un respaldo puede restaurarse?
+3. ¿Qué diferencia existe entre respaldar y monitorear?
+4. ¿Qué haría si una tabla fuera eliminada por accidente?
+5. ¿Por qué conviene conservar una copia fuera del servidor principal?
+
+## Idea para explicar en clase
+
+Un respaldo no es útil únicamente porque exista. Debe estar actualizado, protegido y haber sido probado mediante una restauración. La estrategia depende de la importancia de los datos y del tiempo máximo de pérdida aceptable.
