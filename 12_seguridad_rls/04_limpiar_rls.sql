@@ -1,0 +1,2 @@
+RESET ROLE;
+DROP TABLE IF EXISTS avisos_rls;
