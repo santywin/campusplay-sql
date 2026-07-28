@@ -1,44 +1,23 @@
 -- ============================================================================
 -- CAMPUSPLAY SQL - TRANSACCIÓN CON COMMIT
 -- Archivo: 02_commit.sql
---
--- OBJETIVO:
--- Realizar una transferencia y confirmar los cambios.
---
--- IDEA CENTRAL:
--- COMMIT guarda de manera permanente todas las operaciones ejecutadas
--- desde BEGIN.
+-- Antes de repetir el ejemplo, ejecute 05_reiniciar_cuentas.sql.
 -- ============================================================================
 
-
--- Iniciar la transacción.
 BEGIN;
 
-
--- Ana entrega 50.
-UPDATE cuentas_laboratorio
+UPDATE public.cuentas_laboratorio
 SET saldo = saldo - 50
 WHERE titular = 'Ana';
 
-
--- Luis recibe 50.
-UPDATE cuentas_laboratorio
+UPDATE public.cuentas_laboratorio
 SET saldo = saldo + 50
 WHERE titular = 'Luis';
 
-
--- Confirmar las dos operaciones.
 COMMIT;
 
-
--- Comprobar el nuevo saldo.
 SELECT *
-FROM cuentas_laboratorio
+FROM public.cuentas_laboratorio
 ORDER BY id_cuenta;
 
-
--- RESULTADO ESPERADO SI PARTIMOS DE LOS VALORES INICIALES:
--- Ana: 450.00
--- Luis: 350.00
---
--- Para repetir exactamente el ejemplo, ejecute antes 05_reiniciar_cuentas.sql.
+-- Si partió de los valores iniciales: Ana = 450 y Luis = 350.

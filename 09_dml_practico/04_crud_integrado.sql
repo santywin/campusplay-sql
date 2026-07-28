@@ -1,74 +1,37 @@
 -- ============================================================================
--- CAMPUSPLAY SQL - PRÁCTICA CRUD INTEGRADA
+-- CAMPUSPLAY SQL - CRUD INTEGRADO
 -- Archivo: 04_crud_integrado.sql
---
--- OBJETIVO:
--- Ejecutar las cuatro operaciones básicas sobre datos:
---
--- C = CREATE  -> INSERT
--- R = READ    -> SELECT
--- U = UPDATE  -> UPDATE
--- D = DELETE  -> DELETE
---
--- La práctica se realiza dentro de una transacción para mostrar un proceso
--- completo y controlado.
 -- ============================================================================
+-- C = CREATE (INSERT), R = READ (SELECT), U = UPDATE, D = DELETE.
 
-
--- BEGIN inicia la transacción.
 BEGIN;
 
-
--- --------------------------------------------------------------------------
--- C: CREATE - CREAR UN REGISTRO
--- --------------------------------------------------------------------------
-
-INSERT INTO clubes (nombre, tipo)
+-- CREATE
+INSERT INTO public.clubes_dml (nombre, tipo)
 VALUES ('Club Temporal', 'Académico')
 RETURNING *;
 
-
--- --------------------------------------------------------------------------
--- R: READ - CONSULTAR EL REGISTRO
--- --------------------------------------------------------------------------
-
+-- READ
 SELECT *
-FROM clubes
+FROM public.clubes_dml
 WHERE nombre = 'Club Temporal';
 
-
--- --------------------------------------------------------------------------
--- U: UPDATE - MODIFICAR EL REGISTRO
--- --------------------------------------------------------------------------
-
-UPDATE clubes
+-- UPDATE
+UPDATE public.clubes_dml
 SET
     nombre = 'Club de Bases de Datos',
     tipo = 'Tecnológico'
 WHERE nombre = 'Club Temporal'
 RETURNING *;
 
-
--- --------------------------------------------------------------------------
--- D: DELETE - ELIMINAR EL REGISTRO
--- --------------------------------------------------------------------------
-
-DELETE FROM clubes
+-- DELETE
+DELETE FROM public.clubes_dml
 WHERE nombre = 'Club de Bases de Datos'
 RETURNING *;
 
-
--- COMMIT confirma todos los cambios realizados dentro de la transacción.
 COMMIT;
 
-
--- Como el registro fue insertado y eliminado dentro de la misma operación,
--- no aparecerá en el resultado final.
+-- El registro temporal no debe aparecer porque fue creado y eliminado.
 SELECT *
-FROM clubes
+FROM public.clubes_dml
 ORDER BY id_club;
-
-
--- PARA DISCUTIR EN CLASE:
--- ¿Qué ocurriría si reemplazamos COMMIT por ROLLBACK?
--- Se desharían las cuatro operaciones realizadas desde BEGIN.

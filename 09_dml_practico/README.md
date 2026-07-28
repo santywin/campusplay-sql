@@ -1,8 +1,10 @@
-# 09 — DML práctico: INSERT, UPDATE y DELETE
+# 09 — DML práctico
 
-Esta carpeta utiliza una tabla independiente llamada `clubes` para que los estudiantes practiquen sin modificar las tablas principales de CampusPlay.
+Esta carpeta utiliza exclusivamente `public.clubes_dml`.
 
-## Orden de ejecución
+No se utiliza `public.clubes`, porque esa tabla ya pertenece a `03_ddl`, tiene otra estructura y es referenciada por `inscripciones_clubes`.
+
+## Orden
 
 1. `00_preparar_laboratorio.sql`
 2. `01_insert_basico.sql`
@@ -10,17 +12,4 @@ Esta carpeta utiliza una tabla independiente llamada `clubes` para que los estud
 4. `03_delete_seguro.sql`
 5. `04_crud_integrado.sql`
 6. `05_practica_estudiante.sql`
-7. `06_reiniciar_laboratorio.sql`, solamente cuando se quiera comenzar de nuevo.
-
-## Ideas clave para explicar
-
-- `INSERT` crea registros.
-- `SELECT` permite revisar información.
-- `UPDATE` modifica registros existentes.
-- `DELETE` elimina registros.
-- `WHERE` determina qué filas serán afectadas.
-- `RETURNING` muestra la fila insertada, modificada o eliminada.
-- Antes de un `UPDATE` o `DELETE`, se debe probar la condición mediante un `SELECT`.
-- `BEGIN`, `COMMIT` y `ROLLBACK` permiten controlar cambios.
-
-Todos los archivos contienen comentarios que explican qué hace cada bloque y qué resultado se espera.
+7. `06_reiniciar_laboratorio.sql`, cuando se necesite comenzar de nuevo.

@@ -1,55 +1,41 @@
 -- ============================================================================
 -- SOLUCIONES SUGERIDAS - DML PRÁCTICO
--- Archivo exclusivo para el docente.
+-- Tabla correcta: public.clubes_dml
 -- ============================================================================
 
-
--- Ejercicio 1: insertar un club.
-INSERT INTO clubes (nombre, tipo)
+INSERT INTO public.clubes_dml (nombre, tipo)
 VALUES ('Club de Ciencia de Datos', 'Académico');
 
-
--- Ejercicio 2: insertar dos clubes en una sola sentencia.
-INSERT INTO clubes (nombre, tipo) VALUES
+INSERT INTO public.clubes_dml (nombre, tipo) VALUES
 ('Club de Música', 'Cultural'),
 ('Club de Ciberseguridad', 'Tecnológico');
 
-
--- Ejercicio 3: consultar y ordenar.
 SELECT *
-FROM clubes
+FROM public.clubes_dml
 ORDER BY nombre;
 
-
--- Ejercicio 4: comprobar y actualizar.
 SELECT *
-FROM clubes
+FROM public.clubes_dml
 WHERE nombre = 'Club de Ciencia de Datos';
 
-UPDATE clubes
+UPDATE public.clubes_dml
 SET tipo = 'Tecnológico'
 WHERE nombre = 'Club de Ciencia de Datos'
 RETURNING *;
 
-
--- Ejercicio 5: desactivar un club.
-UPDATE clubes
+UPDATE public.clubes_dml
 SET activo = FALSE
 WHERE nombre = 'Club de Música'
 RETURNING *;
 
-
--- Ejercicio 6: comprobar y eliminar.
 SELECT *
-FROM clubes
+FROM public.clubes_dml
 WHERE nombre = 'Club de Música';
 
-DELETE FROM clubes
+DELETE FROM public.clubes_dml
 WHERE nombre = 'Club de Música'
 RETURNING *;
 
-
--- Resultado final.
 SELECT *
-FROM clubes
+FROM public.clubes_dml
 ORDER BY id_club;

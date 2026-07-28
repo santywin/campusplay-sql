@@ -1,74 +1,43 @@
 -- ============================================================================
--- CAMPUSPLAY SQL - LABORATORIO DML
+-- CAMPUSPLAY SQL - PREPARACIÓN DEL LABORATORIO DML
 -- Archivo: 00_preparar_laboratorio.sql
---
--- OBJETIVO:
--- Crear una tabla pequeña e independiente para practicar INSERT, UPDATE y
--- DELETE sin modificar las tablas principales del proyecto CampusPlay.
---
--- CÓMO USAR ESTE ARCHIVO:
--- 1. Abra Supabase.
--- 2. Ingrese a SQL Editor.
--- 3. Copie todo este archivo.
--- 4. Ejecútelo una sola vez antes de comenzar las prácticas.
---
--- QUÉ APRENDEREMOS:
--- - CREATE TABLE
--- - PRIMARY KEY
--- - UNIQUE
--- - DEFAULT
--- - TRUNCATE TABLE
--- - INSERT
--- - SELECT
+-- Compatible con Supabase / PostgreSQL
+-- ============================================================================
+-- IMPORTANTE:
+-- La tabla principal public.clubes pertenece a la carpeta 03_ddl y NO se toca.
+-- Esta práctica utiliza public.clubes_dml para evitar conflictos de estructura
+-- y de claves foráneas.
 -- ============================================================================
 
+-- Eliminar únicamente una versión anterior de la tabla del laboratorio.
+-- CASCADE es seguro aquí porque clubes_dml es un objeto exclusivo de práctica.
+DROP TABLE IF EXISTS public.clubes_dml CASCADE;
 
--- CREATE TABLE IF NOT EXISTS crea la tabla solamente si todavía no existe.
--- Esto evita un error cuando el archivo se ejecuta más de una vez.
-CREATE TABLE IF NOT EXISTS clubes (
-
-    -- SERIAL crea un número entero autoincremental.
-    -- PRIMARY KEY identifica de manera única cada registro.
+-- Crear una tabla independiente para INSERT, UPDATE y DELETE.
+CREATE TABLE public.clubes_dml (
     id_club SERIAL PRIMARY KEY,
-
-    -- NOT NULL obliga a ingresar un nombre.
-    -- UNIQUE evita registrar dos clubes con el mismo nombre.
     nombre VARCHAR(100) NOT NULL UNIQUE,
-
-    -- Guardará valores como: Académico, Tecnológico o Deportivo.
-    tipo VARCHAR(50) NOT NULL,
-
-    -- Si no se ingresa una fecha, PostgreSQL utilizará la fecha actual.
-    fecha_creacion DATE DEFAULT CURRENT_DATE,
-
-    -- Si no se especifica el estado, el club quedará activo.
-    activo BOOLEAN DEFAULT TRUE
+    tipo VARCHAR(50) NOT NULL
+        CHECK (tipo IN ('Académico', 'Tecnológico', 'Deportivo', 'Cultural', 'Bienestar')),
+    fecha_creacion DATE NOT NULL DEFAULT CURRENT_DATE,
+    activo BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-
--- TRUNCATE elimina todos los registros de la tabla.
--- RESTART IDENTITY hace que el contador SERIAL vuelva a comenzar desde 1.
---
--- IMPORTANTE:
--- Este comando borra los datos de la tabla clubes. En este laboratorio es
--- seguro porque la tabla fue creada únicamente para practicar.
-TRUNCATE TABLE clubes RESTART IDENTITY;
-
-
--- INSERT INTO agrega nuevos registros.
--- No indicamos fecha_creacion ni activo porque usarán sus valores DEFAULT.
-INSERT INTO clubes (nombre, tipo) VALUES
+-- Datos iniciales del laboratorio.
+INSERT INTO public.clubes_dml (nombre, tipo) VALUES
 ('Club de Programación', 'Académico'),
 ('Club de Robótica', 'Tecnológico'),
 ('Club de Fútbol', 'Deportivo');
 
-
--- SELECT permite comprobar que la preparación se realizó correctamente.
--- ORDER BY organiza los resultados por identificador.
-SELECT *
-FROM clubes
+-- Comprobación.
+SELECT
+    id_club,
+    nombre,
+    tipo,
+    fecha_creacion,
+    activo
+FROM public.clubes_dml
 ORDER BY id_club;
 
-
 -- RESULTADO ESPERADO:
--- Deben aparecer tres clubes con identificadores 1, 2 y 3.
+-- Tres registros con id_club 1, 2 y 3; todos con activo = TRUE.

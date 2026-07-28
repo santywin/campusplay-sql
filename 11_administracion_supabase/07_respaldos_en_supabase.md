@@ -2,25 +2,25 @@
 
 ## Objetivo
 
-Reconocer cómo se gestionan los respaldos en una plataforma administrada. En Supabase, el estudiante no ejecuta sentencias como `BACKUP DATABASE`, porque ese comando pertenece a SQL Server. La administración de respaldos se realiza desde la plataforma o mediante herramientas de PostgreSQL.
+Comprender que Supabase utiliza PostgreSQL y administra respaldos desde la plataforma. La disponibilidad, retención y descarga dependen del plan y de si el proyecto utiliza respaldos físicos o Point-in-Time Recovery (PITR).
 
-## Actividad de exploración
+## Actividad
 
-1. Abra el proyecto CampusPlay.
-2. Ingrese a la configuración del proyecto.
-3. Localice la sección relacionada con base de datos o respaldos.
-4. Observe qué opciones están disponibles en el plan utilizado.
-5. No active servicios de pago.
-6. Tome una captura sin mostrar contraseñas, claves o cadenas de conexión.
+1. Abra el proyecto de práctica.
+2. Ingrese en **Database** y localice **Backups**.
+3. Revise las opciones disponibles en el plan, sin activar servicios pagados.
+4. Identifique si existe un respaldo diario, respaldo físico o PITR.
+5. Tome una captura sin mostrar contraseñas, claves API ni cadenas de conexión.
+6. Revise conceptualmente las alternativas `supabase db dump` y `pg_dump` para generar un respaldo lógico.
 
 ## Preguntas
 
-1. ¿Qué es un respaldo?
-2. ¿Por qué es necesario comprobar que un respaldo puede restaurarse?
-3. ¿Qué diferencia existe entre respaldar y monitorear?
-4. ¿Qué haría si una tabla fuera eliminada por accidente?
-5. ¿Por qué conviene conservar una copia fuera del servidor principal?
+1. ¿Qué diferencia existe entre respaldo diario y PITR?
+2. ¿Por qué debe probarse una restauración?
+3. ¿Qué diferencia existe entre monitorear y respaldar?
+4. ¿Qué pérdida máxima de datos sería aceptable para un sistema académico?
+5. ¿Por qué una copia externa puede complementar el respaldo administrado?
 
-## Idea para explicar en clase
+## Precaución
 
-Un respaldo no es útil únicamente porque exista. Debe estar actualizado, protegido y haber sido probado mediante una restauración. La estrategia depende de la importancia de los datos y del tiempo máximo de pérdida aceptable.
+No restaure ni reemplace una base de producción durante una práctica. Utilice un proyecto de prueba.

@@ -1,0 +1,202 @@
+[
+  {
+    "archivo": "09_dml_practico/00_preparar_laboratorio.sql",
+    "bytes": 1599,
+    "sha256": "a87e6f6056cb79cd2993bbbd29f41b095be908eca18856cd59c41bcbbdd47331"
+  },
+  {
+    "archivo": "09_dml_practico/01_insert_basico.sql",
+    "bytes": 980,
+    "sha256": "e98b320f96ce74c715fb59a5e1101d6e76fc0605f2b635feaa1b64ac5189804a"
+  },
+  {
+    "archivo": "09_dml_practico/02_update_basico.sql",
+    "bytes": 1292,
+    "sha256": "31a7f08d168eeedf5ccba206e84bf48c666e1be9626bcba1e58a6d13445d4fce"
+  },
+  {
+    "archivo": "09_dml_practico/03_delete_seguro.sql",
+    "bytes": 1083,
+    "sha256": "ad8ecd09022a3997952f6660947a983aeb68dd709439d088a142bab0b19b1cc5"
+  },
+  {
+    "archivo": "09_dml_practico/04_crud_integrado.sql",
+    "bytes": 860,
+    "sha256": "f2307c546f043b86a555c99ccf3a0dc329646cdb849ded13d782d0b8729c1020"
+  },
+  {
+    "archivo": "09_dml_practico/05_practica_estudiante.sql",
+    "bytes": 984,
+    "sha256": "173e15fbf5cd17225c69ed12c2ba1166086d52d1ce4682bb22deef4bd6a45aa9"
+  },
+  {
+    "archivo": "09_dml_practico/06_reiniciar_laboratorio.sql",
+    "bytes": 598,
+    "sha256": "e3bc2e03dab11783e3fa7aede0f02b9e2c4eaab73bd9d5a135e628f6f58f53a9"
+  },
+  {
+    "archivo": "09_dml_practico/README.md",
+    "bytes": 477,
+    "sha256": "168a8c64ecda11a4566b7549aaa6a73074c0ae282703c8072bceea005c2779b5"
+  },
+  {
+    "archivo": "10_transacciones/00_preparar_cuentas.sql",
+    "bytes": 655,
+    "sha256": "0cd49bc1cd83e19c650dd331fcf84e679e54604d3ee24e0b50f15a729653e2a9"
+  },
+  {
+    "archivo": "10_transacciones/01_rollback.sql",
+    "bytes": 695,
+    "sha256": "e69023aee26b2f804eaa348143b45231f7abf21bfddda5cdf1057759397d8902"
+  },
+  {
+    "archivo": "10_transacciones/02_commit.sql",
+    "bytes": 603,
+    "sha256": "81a64b6c013a0b64d62f4faad0948c629e4c6ae1d1752d6fed3418e178027cbe"
+  },
+  {
+    "archivo": "10_transacciones/03_savepoint.sql",
+    "bytes": 808,
+    "sha256": "3d8a925fe1bc9cedef7e37039ee7a7ec3d820ab15ddfd9075de7ab2bee6827a1"
+  },
+  {
+    "archivo": "10_transacciones/04_error_controlado.sql",
+    "bytes": 1010,
+    "sha256": "25022986cfbcf19823cd8c86c2a783408f88b19fa2cb75ec957f578f70bc1901"
+  },
+  {
+    "archivo": "10_transacciones/05_reiniciar_cuentas.sql",
+    "bytes": 457,
+    "sha256": "41b22818a5e1a0c78e7c5c18dbf497fc2b41185b9d266e99b5fc9c83244921f4"
+  },
+  {
+    "archivo": "10_transacciones/README.md",
+    "bytes": 305,
+    "sha256": "6dad9851e0b1a966e94f7347d9278908214a87081681a953dbaa1d752b7f102e"
+  },
+  {
+    "archivo": "11_administracion_supabase/01_inspeccionar_base.sql",
+    "bytes": 1674,
+    "sha256": "5d9cd0f22f7998aa9a062a029cc386ea93245f0fa7922ad2bf092e213af2f0b5"
+  },
+  {
+    "archivo": "11_administracion_supabase/02_indices_y_explain.sql",
+    "bytes": 1054,
+    "sha256": "53f9ebb60ab154fed76584c4e4868cd0a2ef3c0922972bcbdd3c92dae66b06d5"
+  },
+  {
+    "archivo": "11_administracion_supabase/03_vistas.sql",
+    "bytes": 1589,
+    "sha256": "0bf318d6f65c2c504a21ff6749620c891033d8526ff26dbf9fb1e3b6264b68d0"
+  },
+  {
+    "archivo": "11_administracion_supabase/04_roles_y_privilegios.sql",
+    "bytes": 1623,
+    "sha256": "0e196c6a238d5ab1b656fc2df57526c98e4e847a127c6ed198f2d40aa029d56d"
+  },
+  {
+    "archivo": "11_administracion_supabase/05_auditoria_trigger.sql",
+    "bytes": 3164,
+    "sha256": "b792deede6f3aab95b0554b1d31d207afbc6af35439c0214b694b1289442c67e"
+  },
+  {
+    "archivo": "11_administracion_supabase/06_monitoreo.sql",
+    "bytes": 1493,
+    "sha256": "e3e190087d019b468792cf216e64a134c5fa90f65d16fc657cf0c9570382c05a"
+  },
+  {
+    "archivo": "11_administracion_supabase/07_respaldos_en_supabase.md",
+    "bytes": 1158,
+    "sha256": "56363cae9f8f672ae9d5036cbf0ccc31b63cb7b3eebf2b2dba659922ad2c13d6"
+  },
+  {
+    "archivo": "11_administracion_supabase/08_limpiar_laboratorio.sql",
+    "bytes": 1555,
+    "sha256": "5804c4bf8dcd9a2e2d27040933261a33cb20ad7fb7502ccfccef13775724884f"
+  },
+  {
+    "archivo": "11_administracion_supabase/README.md",
+    "bytes": 440,
+    "sha256": "0696215af6262f923a2820fcca2c57c266f76b0a822765fe62470814ce692b2a"
+  },
+  {
+    "archivo": "12_seguridad_rls/00_crear_tabla_avisos.sql",
+    "bytes": 1213,
+    "sha256": "aa53f4af67b6cde39f01a6906bd0c4de0393f2fb343ca0722fb33c69e7ee6b1a"
+  },
+  {
+    "archivo": "12_seguridad_rls/01_activar_rls_y_politicas.sql",
+    "bytes": 1485,
+    "sha256": "707faa742862e64ed4e1e6bb7c14223c4efc188f0dec2e0830bbc957f869e848"
+  },
+  {
+    "archivo": "12_seguridad_rls/02_probar_como_anon.sql",
+    "bytes": 717,
+    "sha256": "041e6fcddf53c94aa547eb77fd26ae732f41ecbf2df223af92e1350bcc90de2c"
+  },
+  {
+    "archivo": "12_seguridad_rls/03_probar_como_authenticated.sql",
+    "bytes": 1034,
+    "sha256": "c06d8375634a4b18892e163e32ea50bcdb761d8f06123b9f191125afefcb7ff1"
+  },
+  {
+    "archivo": "12_seguridad_rls/04_limpiar_rls.sql",
+    "bytes": 351,
+    "sha256": "02587de90ab0d9b01e5892e38e3d3ce68a1df2d41d48752b6e52a62a0e4c9a01"
+  },
+  {
+    "archivo": "12_seguridad_rls/README.md",
+    "bytes": 491,
+    "sha256": "74756414eba9edbfb4a0c42c36f42f0c4e53f1a18ad53d35f44f005a0a37ae06"
+  },
+  {
+    "archivo": "13_practicas_estudiante/01_reto_dml.sql",
+    "bytes": 769,
+    "sha256": "f81277b1041980dac99df7e22a7ad42522966e3c772a9c72ca157574787bf2a7"
+  },
+  {
+    "archivo": "13_practicas_estudiante/02_reto_transacciones.sql",
+    "bytes": 758,
+    "sha256": "42aaf458bbeafd610a93c033a160961acf817bf0f4d8c20b81fab2bb0bd72809"
+  },
+  {
+    "archivo": "13_practicas_estudiante/03_reto_administracion.sql",
+    "bytes": 791,
+    "sha256": "43a14c8ca3e2a2635109a96db7c3c41ff71838569d5111ef340b03545d820164"
+  },
+  {
+    "archivo": "13_practicas_estudiante/README.md",
+    "bytes": 292,
+    "sha256": "867e0190a18c296473f82edff3a3c52be96469f1d4d445e838f791c2ebd0a53c"
+  },
+  {
+    "archivo": "CAMBIOS_Y_ORDEN.md",
+    "bytes": 2861,
+    "sha256": "70991ea89722cd18182f3687dc924e9fd30a6b2af529dc1e630b667b493a5dd2"
+  },
+  {
+    "archivo": "VERIFICAR_CORRECCION.sql",
+    "bytes": 1014,
+    "sha256": "5773fac0d6b96c20aa0be9ae04feaea00361175b16e20d89a87f3181ca403863"
+  },
+  {
+    "archivo": "soluciones_docente/09_dml_practico_soluciones.sql",
+    "bytes": 983,
+    "sha256": "07efbacaca3ce21a8adb73f19316a982f90dc6dcdb1afe63425caa65e96e0188"
+  },
+  {
+    "archivo": "soluciones_docente/10_transacciones_soluciones.sql",
+    "bytes": 1203,
+    "sha256": "4aa8c20efc502f432981c7fec7983af7bdda86977f9e4ce482b910faa830e6f8"
+  },
+  {
+    "archivo": "soluciones_docente/11_administracion_soluciones.sql",
+    "bytes": 1698,
+    "sha256": "3beb3d1a3f22babd995eb3a6942031ec781f44d29d5145826196c4f863cffcd5"
+  },
+  {
+    "archivo": "soluciones_docente/respuestas.sql",
+    "bytes": 2773,
+    "sha256": "485dfab68aed188d22542497175bcbf26e095ae4a777a92a27c4ff4da0377618"
+  }
+]

@@ -1,73 +1,36 @@
 -- ============================================================================
--- CAMPUSPLAY SQL - PRUEBA CON EL ROL AUTHENTICATED
+-- CAMPUSPLAY SQL - PRUEBA COMO AUTHENTICATED
 -- Archivo: 03_probar_como_authenticated.sql
---
--- OBJETIVO:
--- Simular operaciones de un usuario autenticado.
---
--- RESULTADO ESPERADO:
--- - Puede leer avisos públicos y privados.
--- - Puede insertar.
--- - Puede actualizar.
--- - No puede eliminar porque no existe una política DELETE.
 -- ============================================================================
 
-
 BEGIN;
-
-
--- Simular el rol utilizado por usuarios autenticados de Supabase.
 SET LOCAL ROLE authenticated;
 
-
--- --------------------------------------------------------------------------
--- 1. CONSULTAR TODOS LOS AVISOS
--- --------------------------------------------------------------------------
-
+-- 1. Puede leer avisos públicos y privados.
 SELECT
     id_aviso,
     titulo,
     publicado
-FROM avisos_rls
+FROM public.avisos_rls
 ORDER BY id_aviso;
 
-
--- --------------------------------------------------------------------------
--- 2. INSERTAR UN AVISO TEMPORAL
--- --------------------------------------------------------------------------
-
-INSERT INTO avisos_rls (
-    titulo,
-    contenido,
-    publicado
-)
-VALUES (
-    'Aviso temporal',
-    'Creado durante la práctica.',
-    FALSE
-)
+-- 2. Puede insertar.
+INSERT INTO public.avisos_rls (titulo, contenido, publicado)
+VALUES ('Aviso temporal', 'Creado durante la práctica.', FALSE)
 RETURNING *;
 
-
--- --------------------------------------------------------------------------
--- 3. ACTUALIZAR EL AVISO
--- --------------------------------------------------------------------------
-
-UPDATE avisos_rls
+-- 3. Puede actualizar.
+UPDATE public.avisos_rls
 SET publicado = TRUE
 WHERE titulo = 'Aviso temporal'
 RETURNING *;
 
+-- 4. No existe política DELETE. La sentencia es válida, pero RLS no autoriza
+-- ninguna fila para esta operación. El resultado esperado es DELETE 0 y
+-- RETURNING no muestra registros.
+DELETE FROM public.avisos_rls
+WHERE titulo = 'Aviso temporal'
+RETURNING *;
 
--- --------------------------------------------------------------------------
--- 4. PRUEBA OPCIONAL DE DELETE
--- --------------------------------------------------------------------------
---
--- Esta sentencia debe fallar porque no creamos una política para DELETE.
---
--- DELETE FROM avisos_rls
--- WHERE titulo = 'Aviso temporal';
-
-
--- Deshacer el INSERT y UPDATE para que la práctica pueda repetirse.
+-- Deshacer INSERT y UPDATE para repetir la práctica.
 ROLLBACK;

@@ -1,58 +1,22 @@
 -- ============================================================================
--- CAMPUSPLAY SQL - PRUEBA CON EL ROL ANON
+-- CAMPUSPLAY SQL - PRUEBA COMO ANON
 -- Archivo: 02_probar_como_anon.sql
---
--- OBJETIVO:
--- Simular lo que podría ver un usuario público no autenticado.
---
--- RESULTADO ESPERADO:
--- El rol anon debe ver únicamente los avisos donde publicado = TRUE.
 -- ============================================================================
 
-
--- Abrimos una transacción para que el cambio temporal de rol no permanezca.
 BEGIN;
-
-
--- SET LOCAL ROLE cambia el rol solamente dentro de esta transacción.
 SET LOCAL ROLE anon;
 
-
--- Esta consulta pasa por las políticas RLS.
+-- Debe mostrar únicamente los dos avisos publicados.
 SELECT
     id_aviso,
     titulo,
     publicado
-FROM avisos_rls
+FROM public.avisos_rls
 ORDER BY id_aviso;
 
+-- Prueba opcional: anon no tiene GRANT INSERT, por lo que esta sentencia sí
+-- produce un error de permisos. Ejecútela por separado si desea demostrarlo.
+-- INSERT INTO public.avisos_rls (titulo, contenido, publicado)
+-- VALUES ('Aviso no permitido', 'Debe fallar por falta de permiso.', TRUE);
 
--- Deben aparecer:
--- - Inicio de clases
--- - Jornada académica
---
--- No debe aparecer:
--- - Mantenimiento interno
-
-
--- --------------------------------------------------------------------------
--- PRUEBA OPCIONAL DE ERROR
--- --------------------------------------------------------------------------
---
--- Quite los comentarios únicamente para demostrar el bloqueo.
--- El rol anon no recibió permiso INSERT.
---
--- INSERT INTO avisos_rls (
---     titulo,
---     contenido,
---     publicado
--- )
--- VALUES (
---     'Aviso no permitido',
---     'Esta operación debe fallar.',
---     TRUE
--- );
-
-
--- ROLLBACK cierra la transacción y devuelve el rol original.
 ROLLBACK;

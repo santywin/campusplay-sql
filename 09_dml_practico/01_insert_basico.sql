@@ -1,65 +1,30 @@
 -- ============================================================================
 -- CAMPUSPLAY SQL - INSERT BÁSICO
 -- Archivo: 01_insert_basico.sql
---
--- OBJETIVO:
--- Aprender a agregar uno o varios registros a una tabla.
---
--- ANTES DE EJECUTAR:
--- Ejecute primero 00_preparar_laboratorio.sql.
---
--- CONCEPTOS IMPORTANTES:
--- - INSERT INTO: indica la tabla donde se guardará la información.
--- - Lista de columnas: indica en qué campos se colocarán los valores.
--- - VALUES: contiene los datos que serán insertados.
--- - RETURNING: muestra inmediatamente el registro creado.
+-- Requisito: ejecutar primero 00_preparar_laboratorio.sql
 -- ============================================================================
 
-
--- --------------------------------------------------------------------------
--- EJEMPLO 1: INSERTAR UN SOLO REGISTRO
--- --------------------------------------------------------------------------
-
--- Es una buena práctica escribir las columnas de manera explícita.
--- Así sabemos exactamente en qué campo se guardará cada valor.
-INSERT INTO clubes (nombre, tipo)
+-- EJEMPLO 1: insertar una fila.
+INSERT INTO public.clubes_dml (nombre, tipo)
 VALUES ('Club SQL', 'Académico')
 RETURNING *;
 
--- RETURNING * es una característica de PostgreSQL.
--- Permite ver el registro recién insertado sin ejecutar otro SELECT.
-
-
--- --------------------------------------------------------------------------
--- EJEMPLO 2: INSERTAR VARIOS REGISTROS EN UNA SOLA SENTENCIA
--- --------------------------------------------------------------------------
-
--- Cada grupo de paréntesis representa una nueva fila.
--- En este caso también indicamos el valor de la columna activo.
-INSERT INTO clubes (nombre, tipo, activo) VALUES
+-- EJEMPLO 2: insertar varias filas y definir explícitamente activo.
+INSERT INTO public.clubes_dml (nombre, tipo, activo) VALUES
 ('Club de Inteligencia Artificial', 'Tecnológico', TRUE),
 ('Club de Ajedrez', 'Deportivo', TRUE)
 RETURNING *;
 
-
--- --------------------------------------------------------------------------
--- EJEMPLO 3: VERIFICAR LOS RESULTADOS
--- --------------------------------------------------------------------------
-
--- Esta consulta muestra todos los clubes existentes.
+-- Verificar todos los registros.
 SELECT
     id_club,
     nombre,
     tipo,
     fecha_creacion,
     activo
-FROM clubes
+FROM public.clubes_dml
 ORDER BY id_club;
 
-
 -- RESULTADO ESPERADO:
--- Deben aparecer los tres clubes iniciales y los tres clubes insertados aquí.
---
--- PREGUNTA PARA LA CLASE:
--- ¿Qué ocurriría si intentamos insertar nuevamente un club con el mismo nombre?
--- La restricción UNIQUE impediría el registro duplicado.
+-- Los tres clubes iniciales más los tres insertados en este archivo.
+-- Si vuelve a ejecutar este archivo sin reiniciar, UNIQUE impedirá duplicados.
